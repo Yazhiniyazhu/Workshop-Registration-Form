@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Engagement & Feedback</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+    form { max-width: 450px; margin: auto; background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+    h2 { margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    .inline { width: auto; margin-right: 6px; }
+    .option-label { font-weight: normal; margin-top: 6px; }
+    button { margin-top: 20px; width: 100%; padding: 10px; background: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<form action="#" method="POST">
+  <h2>Engagement & Feedback</h2>
+
+  <label>How Did You Hear About This Workshop?</label>
+  <select name="referral_source" required>
+    <option value="">-- Select an Option --</option>
+    <option value="whatsapp">WhatsApp Group / Forward</option>
+    <option value="instagram">Instagram / Social Media</option>
+    <option value="linkedin">LinkedIn</option>
+    <option value="college_poster">College Poster / Notice Board</option>
+    <option value="friend">Friend / Classmate</option>
+    <option value="faculty">Faculty / Department Announcement</option>
+  </select>
+
+  <label>Why Are You Attending This Workshop?</label>
+  <label class="option-label"><input type="checkbox" class="inline" name="reason" value="skills"> Learn new practical skills</label>
+  <label class="option-label"><input type="checkbox" class="inline" name="reason" value="project"> Build a project / portfolio</label>
+  <label class="option-label"><input type="checkbox" class="inline" name="reason" value="certificate"> Earn a participation certificate</label>
+  <label class="option-label"><input type="checkbox" class="inline" name="reason" value="networking"> Network with speakers & peers</label>
+
+  <label>What Do You Hope to Learn? (Expectations)</label>
+  <textarea name="expectations" rows="3" placeholder="Mention any specific topics, tools, or outcomes you expect..."></textarea>
+
+  <label>Any Questions for the Speaker / Organizers? (Optional)</label>
+  <textarea name="speaker_questions" rows="2" placeholder="Ask anything you'd like covered during the Q&A..."></textarea>
+
+  <button type="submit">Save & Continue</button>
+</form>
+
+</body>
+</html>

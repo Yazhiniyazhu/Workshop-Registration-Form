@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>On-Site Logistics & Hospitality</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+    form { max-width: 450px; margin: auto; background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+    h2 { margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    .inline { width: auto; margin-right: 6px; }
+    .option-label { font-weight: normal; margin-top: 6px; }
+    button { margin-top: 20px; width: 100%; padding: 10px; background: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<form action="#" method="POST">
+  <h2>On-Site Logistics & Hospitality</h2>
+
+  <label>Food Preference</label>
+  <label class="option-label"><input type="radio" class="inline" name="food" value="veg" required> Vegetarian</label>
+  <label class="option-label"><input type="radio" class="inline" name="food" value="non_veg"> Non-Vegetarian</label>
+  <label class="option-label"><input type="radio" class="inline" name="food" value="jain"> Jain</label>
+
+  <label>Food Allergies or Dietary Restrictions (Optional)</label>
+  <input type="text" name="allergies" placeholder="e.g., Peanuts, Dairy, None">
+
+  <label>T-Shirt Size (For Event Kit)</label>
+  <select name="tshirt_size" required>
+    <option value="">-- Select Size --</option>
+    <option value="S">Small (S)</option>
+    <option value="M">Medium (M)</option>
+    <option value="L">Large (L)</option>
+    <option value="XL">Extra Large (XL)</option>
+    <option value="XXL">Double XL (XXL)</option>
+  </select>
+
+  <label>Accommodation Required? (For Outstation Participants)</label>
+  <label class="option-label"><input type="radio" class="inline" name="accommodation" value="no" checked> No, I am a local / day scholar</label>
+  <label class="option-label"><input type="radio" class="inline" name="accommodation" value="yes"> Yes, I need hostel/guest house stay</label>
+
+  <label>Emergency Contact Name</label>
+  <input type="text" name="emergency_name" placeholder="Parent / Guardian Name" required>
+
+  <label>Emergency Contact Number</label>
+  <input type="tel" name="emergency_phone" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" required>
+
+  <button type="submit">Save & Continue</button>
+</form>
+
+</body>
+</html>

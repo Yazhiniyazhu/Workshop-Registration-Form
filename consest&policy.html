@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Consent, Policies & Verification</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+    form { max-width: 450px; margin: auto; background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+    h2 { margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    .inline { width: auto; margin-right: 8px; }
+    .consent-label { font-weight: normal; margin-top: 10px; line-height: 1.4; }
+    button { margin-top: 20px; width: 100%; padding: 10px; background: #28a745; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+<form action="#" method="POST" enctype="multipart/form-data">
+  <h2>Consent, Policies & Verification</h2>
+
+  <label>Upload College ID Card (For Student Verification)</label>
+  <input type="file" name="college_id_card" accept="image/*,.pdf" required>
+
+  <label>Declaration & Agreements</label>
+  <label class="consent-label">
+    <input type="checkbox" class="inline" name="certificate_confirm" required>
+    I confirm that my full name entered in the form is spelled correctly and should be printed as-is on the participation certificate. *
+  </label>
+
+  <label class="consent-label">
+    <input type="checkbox" class="inline" name="terms_agree" required>
+    I have read and agree to the workshop Code of Conduct, attendance rules, and non-refundable fee policy. *
+  </label>
+
+  <label class="consent-label">
+    <input type="checkbox" class="inline" name="media_consent">
+    I grant permission to the organizers to capture and use photos/videos from the event for college reports and social media. (Optional)
+  </label>
+
+  <button type="submit">Complete Registration</button>
+</form>
+
+</body>
+</html>
