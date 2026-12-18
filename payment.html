@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Details | Workshop Registration</title>
+    <!-- Links to your existing stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Fallback styling in case your style.css doesn't cover these elements */
+        .payment-container {
+            max-width: 520px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+        .payment-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .fee-summary {
+            background: #f1f5f9;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-left: 4px solid #007bff;
+        }
+        .fee-summary span {
+            font-size: 1rem;
+            color: #333;
+        }
+        .fee-summary strong {
+            font-size: 1.25rem;
+            color: #007bff;
+        }
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .method-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+        }
+        .method-btn.active {
+            border-color: #007bff;
+            background: #e7f1ff;
+            color: #007bff;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #444;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        .row .form-group {
+            flex: 1;
+        }
+        .hidden {
+            display: none;
+        }
+        .btn-pay {
+            width: 100%;
+            padding: 14px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-pay:hover {
+            background-color: #218838;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container payment-container">
+        <div class="payment-header">
+            <h2>Complete Your Payment</h2>
+            <p style="color: #666; margin-top: 5px;">Secure your spot in the workshop</p>
+        </div>
+
+        <!-- Fee Summary Box -->
+        <div class="fee-summary">
+            <span>Workshop Registration Fee</span>
+            <strong>₹ 499.00</strong>
+        </div>
+
+        <!-- Payment Method Tabs -->
+        <div class="payment-methods">
+            <button type="button" class="method-btn active" onclick="selectMethod('upi', this)">UPI</button>
+            <button type="button" class="method-btn" onclick="selectMethod('card', this)">Card</button>
+            <button type="button" class="method-btn" onclick="selectMethod('netbanking', this)">Net Banking</button>
+        </div>
+
+        <!-- Form submits to success.html -->
+        <form action="success.html" method="GET">
+            
+            <!-- UPI Section -->
+            <div id="upi-section">
+                <div class="form-group">
+                    <label for="upi-id">Enter UPI ID</label>
+                    <input type="text" id="upi-id" name="upi_id" placeholder="example@okaxis or 9876543210@ybl" required>
+                </div>
+                <div class="form-group">
+                    <label for="txn-id">Transaction Reference ID (Optional)</label>
+                    <input type="text" id="txn-id" name="txn_id" placeholder="12-digit UPI Ref No.">
+                </div>
+            </div>
+
+            <!-- Card Section -->
+            <div id="card-section" class="hidden">
+                <div class="form-group">
+                    <label for="card-name">Cardholder Name</label>
+                    <input type="text" id="card-name" name="card_name" placeholder="Name on card">
+                </div>
+                <div class="form-group">
+                    <label for="card-num">Card Number</label>
+                    <input type="text" id="card-num" name="card_num" placeholder="XXXX XXXX XXXX XXXX" maxlength="19">
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text" id="expiry" name="expiry" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="password" id="cvv" name="cvv" placeholder="***" maxlength="3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Net Banking Section -->
+            <div id="netbanking-section" class="hidden">
+                <div class="form-group">
+                    <label for="bank">Select Your Bank</label>
+                    <select id="bank" name="bank">
+                        <option value="">-- Choose a Bank --</option>
+                        <option value="sbi">State Bank of India</option>
+                        <option value="hdfc">HDFC Bank</option>
+                        <option value="icici">ICICI Bank</option>
+                        <option value="axis">Axis Bank</option>
+                        <option value="canara">Canara Bank</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-pay">Pay ₹ 499.00 & Complete Registration</button>
+        </form>
+
+        <a href="registration.html" class="back-link">← Back to Registration Details</a>
+    </div>
+
+    <!-- Script to switch payment methods and toggle required fields -->
+    <script>
+        function selectMethod(method, btnElement) {
+            // Update active button styling
+            document.querySelectorAll('.method-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // Hide all sections
+            document.getElementById('upi-section').classList.add('hidden');
+            document.getElementById('card-section').classList.add('hidden');
+            document.getElementById('netbanking-section').classList.add('hidden');
+
+            // Remove required attributes from hidden inputs
+            document.getElementById('upi-id').required = false;
+            document.getElementById('card-name').required = false;
+            document.getElementById('card-num').required = false;
+            document.getElementById('expiry').required = false;
+            document.getElementById('cvv').required = false;
+            document.getElementById('bank').required = false;
+
+            // Show selected section and set required inputs
+            if (method === 'upi') {
+                document.getElementById('upi-section').classList.remove('hidden');
+                document.getElementById('upi-id').required = true;
+            } else if (method === 'card') {
+                document.getElementById('card-section').classList.remove('hidden');
+                document.getElementById('card-name').required = true;
+                document.getElementById('card-num').required = true;
+                document.getElementById('expiry').required = true;
+                document.getElementById('cvv').required = true;
+            } else if (method === 'netbanking') {
+                document.getElementById('netbanking-section').classList.remove('hidden');
+                document.getElementById('bank').required = true;
+            }
+        }
+    </script>
+
+</body>
+</html>
