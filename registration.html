@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workshop Registration Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Workshop Registration Form</h1>
+
+        <h2>Final Registration Details</h2>
+
+        <p class="welcome">
+            You are almost done! Please complete the
+            following details to confirm your participation.
+        </p>
+
+        <form action="#" method="post">
+
+            <label>Select Workshop Session</label>
+            <select name="session" required>
+                <option value="">Choose a session</option>
+                <option>Morning Session</option>
+                <option>Afternoon Session</option>
+                <option>Full Day Session</option>
+            </select>
+
+            <label>Areas of Interest</label>
+
+            <div class="options">
+                <input type="checkbox" name="interest" value="AI">
+                Artificial Intelligence
+            </div>
+
+            <div class="options">
+                <input type="checkbox" name="interest" value="ML">
+                Machine Learning
+            </div>
+
+            <div class="options">
+                <input type="checkbox" name="interest" value="Data Science">
+                Data Science
+            </div>
+
+            <div class="options">
+                <input type="checkbox" name="interest" value="Deep Learning">
+                Deep Learning
+            </div>
+
+            <label>Participation Mode</label>
+
+            <div class="options">
+                <input type="radio" name="mode" value="Offline" required>
+                Offline
+            </div>
+
+            <div class="options">
+                <input type="radio" name="mode" value="Online">
+                Online
+            </div>
+
+            <label>Food Preference</label>
+            <select name="food">
+                <option value="">Select Food Preference</option>
+                <option>Vegetarian</option>
+                <option>Non-Vegetarian</option>
+                <option>No Preference</option>
+            </select>
+
+            <label>Special Requirements</label>
+            <textarea name="requirements"
+            placeholder="Mention any special requirements (if applicable)"></textarea>
+
+            <div class="options">
+                <input type="checkbox" name="declaration" required>
+                I confirm that the information provided is correct.
+            </div>
+
+            <div class="buttons">
+
+                <a href="academic.html" class="btn">
+                    Previous
+                </a>
+
+                <button type="submit" class="btn">
+                    Submit Registration
+                </button>
+
+            </div>
+
+        </form>
+
+        <p class="page">Page 5 of 5</p>
+
+    </div>
+
+</body>
+</html>
